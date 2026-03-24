@@ -1,0 +1,40 @@
+# Scene and physics configuration for SafeDepal-200K data collection.
+
+scene:
+  floor_size: 5.0                # meters
+  stacking_center: [0.45, 0.0]   # (x, y) center of the box pile
+
+box_generation:
+  messy:
+    min_boxes: 30
+    max_boxes: 100
+    size_range:                   # per-dimension (min, max) in meters
+      length: [0.05, 0.20]
+      width:  [0.05, 0.20]
+      height: [0.05, 0.20]
+    drop_height: 0.30
+    spread: 0.15
+  neat:
+    min_boxes: 1
+    max_boxes: 100
+    base_size: [0.12, 0.10, 0.08]  # length x width x height
+    size_variation: 0.025           # +/- meters per dimension
+    grid_spacing: 0.02
+    max_layers: 6
+    position_noise: 0.01
+    rotation_noise: 5.0             # degrees
+
+physics:
+  mass_range: [0.3, 2.0]           # kg
+  friction_range: [0.2, 1.0]       # static friction coefficient
+  displacement_threshold: 0.02     # meters — any box moving more is "affected"
+  stability_wait_frames: 120       # max frames to wait after removal
+  convergence_frames: 30           # consecutive stable frames needed
+
+lighting:
+  intensity_range: [300, 1200]
+  color_temperature_range: [4000, 8000]  # Kelvin
+
+visibility:
+  min_visible_ratio: 0.20
+  min_pixel_count: 300

@@ -1,0 +1,46 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Dataset outputs (large, uploaded to HuggingFace separately)
+dataset*/
+result/
+
+# Texture assets (distribute separately)
+assets/cardboard_textures/
+assets/cardboard_textures_processed/
+assets/floor_raw/
+assets/floor_processed/
+
+# Checkpoints and logs
+*.pth
+*.pt
+*.ckpt
+checkpoints/
+runs/
+wandb/
+logs/
+
+# Jupyter
+.ipynb_checkpoints/
